@@ -1,0 +1,9 @@
+CREATE TABLE otp_requests (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  phone VARCHAR(16) NOT NULL,
+  otp_hash VARCHAR(255) NOT NULL,
+  expires_at DATETIME NOT NULL,
+  attempts TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_phone_created (phone, created_at)
+);
